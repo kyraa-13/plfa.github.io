@@ -79,7 +79,7 @@ Write out `7` in longhand. The suggestion below loads but is, of course, incorre
 
 ```agda
 seven : ℕ
-seven = zero
+seven = suc (suc (suc (suc (suc (suc (suc zero))))))
 ```
 
 Type `C-c C-l` in Emacs to instruct Agda to re-load.
@@ -449,6 +449,25 @@ Compute `3 + 4`, writing out your reasoning as a chain of equations, using the e
 
 ```agda
 -- Your code goes here
+_ : 2 + 3 ≡ 5
+_ = 
+  begin
+    2 + 3
+  ≡⟨⟩
+    (suc 1) + 3
+  ≡⟨⟩
+    suc (1 + 3)
+  ≡⟨⟩
+    suc ((suc zero) + 3)
+  ≡⟨⟩
+    suc (suc (zero + 3))
+  ≡⟨⟩
+    suc (suc (3))
+  ≡⟨⟩
+    suc (4)
+  ≡⟨⟩
+    5
+  ∎
 ```
 
 
@@ -515,6 +534,27 @@ Compute `3 * 4`, writing out your reasoning as a chain of equations, using the e
 
 ```agda
 -- Your code goes here
+_ : 3 * 4 ≡ 12
+_ =
+  begin 
+    3 * 4
+  ≡⟨⟩
+    (suc 2) * 4
+  ≡⟨⟩
+    4 + (2 * 4)
+  ≡⟨⟩
+    4 + ((suc 1) * 4)
+  ≡⟨⟩
+    4 + (4 + (1 * 4))
+  ≡⟨⟩
+    4 + (4 + ((suc zero) * 4))
+  ≡⟨⟩
+    4 + (4 + (4 + (zero * 4)))
+  ≡⟨⟩
+    4 + (4 + (4 + (zero)))
+  ≡⟨⟩
+    12
+  ∎
 ```
 
 
@@ -529,6 +569,37 @@ Check that `3 ^ 4` is `81`.
 
 ```agda
 -- Your code goes here
+_^_ : ℕ → ℕ → ℕ
+m ^ zero = 1
+m ^ (suc n) = m * (m ^ n)
+
+-- Checking that 3 ^ 4 = 81
+_ : 3 ^ 4 ≡ 81
+_ =
+  begin
+    3 ^ 4
+  ≡⟨⟩
+    3 ^ (suc 3)
+  ≡⟨⟩
+    3 * (3 ^ 3)
+  ≡⟨⟩
+    3 * (3 ^ (suc 2))
+  ≡⟨⟩
+    3 * (3 * (3 ^ 2))
+  ≡⟨⟩
+    3 * (3 * (3 ^ (suc 1)))
+  ≡⟨⟩  
+    3 * (3 * (3 * (3 ^ 1)))
+  ≡⟨⟩
+    3 * (3 * (3 * (3 ^ (suc zero))))
+  ≡⟨⟩
+    3 * (3 * (3 * (3 * (3 ^ zero))))
+  ≡⟨⟩
+    3 * (3 * (3 * (3 * (1))))
+  ≡⟨⟩
+    81
+  ∎
+    
 ```
 
 
@@ -617,6 +688,33 @@ Compute `5 ∸ 3` and `3 ∸ 5`, writing out your reasoning as a chain of equati
 
 ```agda
 -- Your code goes here
+∸-example₁ : 5 ∸ 3 ≡ 2
+∸-example₁ = 
+  begin
+    5 ∸ 3
+  ≡⟨⟩
+    4 ∸ 2
+  ≡⟨⟩
+    3 ∸ 1
+  ≡⟨⟩
+    2 ∸ 0
+  ≡⟨⟩
+    2
+  ∎
+
+∸-example₂ : 3 ∸ 5 ≡ 0
+∸-example₂ = 
+  begin
+    3 ∸ 5 
+  ≡⟨⟩
+    2 ∸ 4
+  ≡⟨⟩
+    1 ∸ 3
+  ≡⟨⟩
+    0 ∸ 2
+  ≡⟨⟩
+    0
+  ∎
 ```
 
 
@@ -973,7 +1071,21 @@ represents a positive natural, and represent zero by `⟨⟩ O`.
 Confirm that these both give the correct answer for zero through four.
 
 ```agda
--- Your code goes here
+-- Definition of Increment
+inc : Bin -> Bin
+inc ⟨⟩ = ⟨⟩ I
+inc (m O) = m I
+inc (m I) = (inc m O ) 
+
+-- To and From Integers
+to : ℕ → Bin
+to zero = ⟨⟩
+to (suc n) = inc (to n)
+
+from : Bin → ℕ
+from ⟨⟩ = 0
+from (n O) = 2 * (from n)
+from (n I) = 2 * (from n) + 1
 ```
 
 
